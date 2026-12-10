@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Esplora il diagramma di manovra V-n</title>
+<meta name="claude:search" content="Lezione interattiva in italiano sul diagramma di manovra V-n: grafico con elementi cliccabili che spiegano a cosa serve ogni casella, categorie normale, utility e acrobatica, cursore del peso, volo guidato con punto trascinabile e quiz finale. Per studenti di meccanica del volo. Tema chiaro e scuro.">
+<style>
+:root{--bg:#f4f7fc;--p:#fff;--tx:#14213d;--mu:#52618a;--bd:#d3dcee;--ac:#0369a1;--ok:#059669;--wa:#b45309;--or:#ea580c;--rd:#dc2626;--st:#2563eb;--pu:#7c3aed;--pk:#db2777;--gr:#d9e1f1;--cv:#eef3fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--p:#131c31;--tx:#e6edf7;--mu:#93a4c3;--bd:#263353;--ac:#38bdf8;--ok:#34d399;--wa:#fbbf24;--or:#fb923c;--rd:#f43f5e;--st:#60a5fa;--pu:#a78bfa;--pk:#f472b6;--gr:#22304f;--cv:#0d1526}}
+:root[data-theme="dark"]{--bg:#0b1220;--p:#131c31;--tx:#e6edf7;--mu:#93a4c3;--bd:#263353;--ac:#38bdf8;--ok:#34d399;--wa:#fbbf24;--or:#fb923c;--rd:#f43f5e;--st:#60a5fa;--pu:#a78bfa;--pk:#f472b6;--gr:#22304f;--cv:#0d1526}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,Segoe UI,sans-serif}
+.w{max-width:1200px;margin:auto;padding:14px 16px}
+h1{font-size:clamp(1.3rem,3vw,1.9rem);margin:.2em 0}h1 span{color:var(--ac)}h2,h3{margin:.2em 0 .5em}
+.sub{color:var(--mu);margin:0 0 12px}
+.g{display:grid;grid-template-columns:1fr minmax(300px,400px);gap:16px;align-items:start;margin-bottom:16px}
+@media(max-width:900px){.g{grid-template-columns:1fr}}
+.card{background:var(--p);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.num{color:var(--ac);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.use{border-left:4px solid var(--ac);background:color-mix(in srgb,var(--ac) 10%,transparent);padding:8px 12px;border-radius:8px;margin:.6em 0}
+code{background:color-mix(in srgb,var(--ac) 14%,transparent);padding:1px 5px;border-radius:5px;font-size:.9em}
+.fi{animation:fi .45s both}@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+button,select{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--p);color:var(--tx);border-radius:10px;padding:7px 12px;transition:.2s}
+button:hover{transform:translateY(-2px);border-color:var(--ac)}button.pr{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row label{flex:1;min-width:180px;display:flex;justify-content:space-between;color:var(--mu);font-size:.88rem}output{color:var(--tx);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--ac)}
+svg{width:100%;height:auto;display:block;margin-top:8px}
+[data-k]{cursor:pointer}svg.hs [data-k]{opacity:.16;transition:opacity .3s}svg.hs [data-k].sel{opacity:1;animation:gl 1s ease-in-out infinite alternate}@keyframes gl{to{opacity:.55}}
+.halo{animation:pl 1.4s infinite;transform-box:fill-box;transform-origin:center}@keyframes pl{50%{transform:scale(1.5);opacity:.4}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{padding:3px 11px;font-size:.84rem;border-radius:999px}.chips button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.msg{margin-top:10px;padding:10px 12px;border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:10px;font-size:.92rem;transition:border-color .3s}
+.opz{display:block;width:100%;text-align:left;margin-top:6px}.opz.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}.opz.no{border-color:var(--rd);background:color-mix(in srgb,var(--rd) 15%,transparent)}
+#fb{margin-top:10px}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Esplora il diagramma di manovra <span>V-n</span></h1>
+<p class="sub">Clicca su qualsiasi elemento del grafico (o sulle caselle sotto) per capire a cosa serve. Poi cambia categoria e peso, trascina il punto bianco e mettiti alla prova con il quiz.</p>
+<div class="g">
+ <div class="card">
+  <div class="row"><select id="cat" aria-label="Categoria"><option value="normale">Normale (n+ 3,8)</option><option value="utility">Utility (n+ 4,4)</option><option value="acro">Acrobatica (n+ 6,0)</option></select>
+  <label>Peso<output id="ow"></output></label><button class="pr" id="bs">▶ Volo guidato</button></div>
+  <input type="range" id="sw" min="700" max="1500" step="10" value="1100" aria-label="Peso">
+  <svg id="sv" viewBox="0 0 640 420" role="img" aria-label="Diagramma V-n interattivo"></svg>
+  <div class="chips" id="chips"></div>
+  <div class="msg" id="msg"></div>
+ </div>
+ <div class="card" id="pn"></div>
+</div>
+<div class="card"><div id="qz"></div></div>
+</div>
+<script>
+"use strict";
+/* Velivolo leggero fisso (S = 16,2 m², CLmax = 1,6). Stallo n=(V/Vs1)²; VA=Vs1·√n+; VC≥k·√(W/S) km/h; VD=kd·VC;
+   raffica Δn=ρ0·Kg·Ude·V·a/(2·W/S); n ultimo=1,5·n limite; n− sale linearmente da VC a VD (0 o −1). */
+const $=s=>document.querySelector(s),nf=(x,d=1)=>x.toFixed(d).replace('.',','),lerp=(a,b,u)=>a+(b-a)*u;
+const RHO=1.225,KT=.514444,G=9.80665,FT=.3048,S=16.2,CL=1.6,A=5;
+const C={normale:{n:3.8,m:-1.52,d:1.4,k:27.67,f:0},utility:{n:4.4,m:-1.76,d:1.5,k:27.67,f:-1},acro:{n:6,m:-3,d:1.55,k:30.19,f:-1}};
+const ML=46,MT=26,PW=582,PH=362,XM=280;
+let cat='normale',W=1100,R,Y1,Y0,sel=null,op={V:85,n:1},drag=0,sc=null,qi=0,score=0;
+const X=V=>ML+V/XM*PW,Y=n=>MT+(Y1-n)/(Y1-Y0)*PH;
+
+/* ---------- Fisica ---------- */
+function calc(){
+ const c=C[cat],WS=W*G/S,Vs1=Math.sqrt(2*WS/(RHO*CL))/KT,VsN=Vs1/.75,VA=Vs1*Math.sqrt(c.n),VAn=VsN*Math.sqrt(-c.m);
+ const VC=Math.max(c.k*Math.sqrt(W/S)/1.852,VA),VD=c.d*VC,mu=2*(W/S)/(RHO*1.5*A),Kg=.88*mu/(5.3+mu),gk=U=>RHO*Kg*U*FT*KT*A/(2*WS);
+ const b=Vs1*Vs1*gk(66),VB=Math.min((b+Math.sqrt(b*b+4*Vs1*Vs1))/2,VC),gB=gk(66)*VB,gC=gk(50)*VC,gD=gk(25)*VD;
+ Y1=1.5*c.n+.7;Y0=1.5*c.m-.7;
+ return R={c,Vs1,VsN,VA,VAn,VC,VD,VB,gB,gC,gD,nU:1.5*c.n,nUn:1.5*c.m,pg:[[0,1],[VB,1+gB],[VC,1+gC],[VD,1+gD]],ng:[[0,1],[VB,1-gB],[VC,1-gC],[VD,1-gD]]};
+}
+function interp(P,V){for(let i=1;i<P.length;i++)if(V<=P[i][0]){const a=P[i-1],b=P[i];return lerp(a[1],b[1],(V-a[0])/((b[0]-a[0])||1))}return P[P.length-1][1]}
+const stall=V=>(V/R.Vs1)**2,stallN=V=>-((V/R.VsN)**2);
+const nlim=V=>V<=R.VC?R.c.m:lerp(R.c.m,R.c.f,(V-R.VC)/(R.VD-R.VC));
+const topN=V=>{const s=stall(V);return Math.max(Math.min(s,R.c.n),Math.min(s,interp(R.pg,V)))};
+const botN=V=>{const s=stallN(V);return Math.min(Math.max(s,nlim(V)),Math.max(s,interp(R.ng,V)))};
+function zone(V,n){
+ if(n>R.nU||n<R.nUn)return['var(--rd)','Oltre il carico ultimo: rottura probabile.'];
+ if(V>R.VD)return['var(--rd)','Oltre VD: fuori inviluppo, rischio di flutter.'];
+ if(n>stall(V)||n<stallN(V))return['var(--pu)','Stallo: l’ala non può generare questo carico.'];
+ if(n>topN(V)+1e-6||n<botN(V)-1e-6)return['var(--or)','Oltre il limite: deformazioni permanenti.'];
+ if(V>R.VA)return['var(--wa)','Oltre VA: dentro l’inviluppo, ma niente comandi a fondo corsa.'];
+ return['var(--ok)','Zona sicura: sotto VA lo stallo ti protegge.'];
+}
+
+/* ---------- Disegno ---------- */
+const L=(x1,y1,x2,y2,c,e='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" ${e}/>`;
+const T=(x,y,t,c,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-size="11">${t}</text>`;
+const Pt=a=>a.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');
+const arc=(f,Vm)=>{const a=[];for(let i=0;i<=40;i++){const V=Vm*i/40;a.push([V,f(V)])}return a};
+const Ci=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="var(--cv)" stroke-width="1.5"/>`;
+const gk=(k,s)=>`<g data-k="${k}">${s}</g>`;
+function draw(pre){
+ const r=calc(),c=r.c,np=c.n,nm=c.m;
+ const bd=(a,b,col)=>`<rect x="${ML}" y="${Y(Math.max(a,b))}" width="${PW}" height="${Math.abs(Y(a)-Y(b))}" fill="${col}" fill-opacity=".14"/>`;
+ let gx='',gy='';
+ for(let n=Math.ceil(Y0);n<=Y1;n++)gy+=L(ML,Y(n),ML+PW,Y(n),n?'var(--gr)':'var(--mu)')+T(ML-6,Y(n)+4,String(n).replace('-','−'),'var(--mu)','end');
+ for(let v=0;v<=XM;v+=50)gx+=L(X(v),MT,X(v),MT+PH,'var(--gr)')+T(X(v),MT+PH+14,v,'var(--mu)');
+ gx+=T(ML+PW/2,414,'Velocità equivalente EAS [kt]','var(--mu)');gy+=`<text transform="translate(12 ${MT+PH/2}) rotate(-90)" text-anchor="middle" fill="var(--mu)" font-size="11">Fattore di carico n [g]</text>`;
+ const Vp=r.Vs1*Math.sqrt(Y1),Vn=r.VsN*Math.sqrt(-Y0),ap=Pt(arc(stall,Vp)),an=Pt(arc(stallN,Vn));
+ const lines=(a)=>a.map(([n,col,t])=>L(ML,Y(n),ML+PW,Y(n),col,'stroke-width="1.8" stroke-dasharray="7 4"')+T(ML+PW-4,Y(n)-4,t,col,'end')).join('');
+ const Vs=[];for(let i=0;i<=200;i++)Vs.push(r.VD*i/200);[r.VA,r.VAn,r.VB,r.VC].forEach(v=>Vs.push(v));Vs.sort((a,b)=>a-b);
+ let s=`<rect width="640" height="420" rx="10" fill="var(--cv)"/>`+gk('x',gx)+gk('y',gy)+
+  gk('nlim',bd(r.nU,np,'var(--or)')+bd(r.nUn,nm,'var(--or)'))+gk('nult',bd(Y1,r.nU,'var(--rd)')+bd(Y0,r.nUn,'var(--rd)'))+
+  gk('stall',`<path d="${ap}L${X(Vp)} ${Y(Y1)}L${X(0)} ${Y(Y1)}Z" fill="var(--pu)" fill-opacity=".16"/><path d="${an}L${X(Vn)} ${Y(Y0)}L${X(0)} ${Y(Y0)}Z" fill="var(--pu)" fill-opacity=".16"/>`)+
+  gk('env',`<path d="${Pt(Vs.map(V=>[V,topN(V)]))}${Pt(Vs.map(V=>[V,botN(V)]).reverse()).replace('M','L')}Z" fill="var(--ok)" fill-opacity=".22" stroke="var(--ok)" stroke-width="2.6" stroke-linejoin="round"/>`)+
+  gk('n1',L(ML,Y(1),ML+PW,Y(1),'var(--mu)','stroke-width="1.6" stroke-dasharray="4 4"')+T(ML+6,Y(1)-5,'n = 1','var(--mu)','start'))+
+  gk('nlim',lines([[np,'var(--or)','limite +'+nf(np,1)],[nm,'var(--or)','limite '+nf(nm,2).replace('-','−')]]))+gk('nult',lines([[r.nU,'var(--rd)','ultimo +'+nf(r.nU,1)],[r.nUn,'var(--rd)','ultimo '+nf(r.nUn,2).replace('-','−')]]))+
+  gk('stall',`<path d="${ap}" fill="none" stroke="var(--st)" stroke-width="2.6"/><path d="${an}" fill="none" stroke="var(--st)" stroke-width="2.6"/>`+T(X(14),Y(np+.8),'STALLO','var(--pu)','start'))+
+  gk('vs1',L(X(r.Vs1),Y(1),X(r.Vs1),MT+PH,'var(--st)','stroke-dasharray="3 4"')+Ci(X(r.Vs1),Y(1),5,'var(--st)')+T(X(r.Vs1),MT+PH-6,'Vs1 '+nf(r.Vs1,0),'var(--st)'))+
+  gk('va',L(X(r.VA),Y(np),X(r.VA),MT+PH,'var(--ac)','stroke-dasharray="3 4"')+Ci(X(r.VA),Y(np),6,'var(--ac)')+Ci(X(r.VAn),Y(nm),6,'var(--ac)')+T(X(r.VA),MT+PH-18,'VA '+nf(r.VA,0),'var(--ac)')+T(X(r.VA)-10,Y(np)-8,'A','var(--ac)'))+
+  gk('vc',L(X(r.VC),MT,X(r.VC),MT+PH,'var(--ok)','stroke-width="1.8" stroke-dasharray="3 4"')+T(X(r.VC),MT+12,'VC '+nf(r.VC,0),'var(--ok)'))+
+  gk('vd',L(X(r.VD),MT,X(r.VD),MT+PH,'var(--rd)','stroke-width="2.4"')+T(X(r.VD),MT+12,'VD '+nf(r.VD,0),'var(--rd)'))+
+  gk('gust',[['B',r.VB,r.gB,'var(--pu)'],['C',r.VC,r.gC,'var(--ac)'],['D',r.VD,r.gD,'var(--pk)']].map(([k,V,g,col])=>[1,-1].map(sg=>L(X(0),Y(1),X(V),Y(1+sg*g),col,'stroke-width="1.6" stroke-dasharray="6 4"')+Ci(X(V),Y(1+sg*g),5,col)).join('')+T(X(V)+8,Y(1+g)-6,k,col)).join(''));
+ const z=zone(op.V,op.n);
+ s+=`<circle class="halo" cx="${X(op.V)}" cy="${Y(op.n)}" r="12" fill="${z[0]}" opacity=".3"/><circle cx="${X(op.V)}" cy="${Y(op.n)}" r="8" fill="${z[0]}" stroke="#fff" stroke-width="2.5"/><circle id="op" cx="${X(op.V)}" cy="${Y(op.n)}" r="20" fill="transparent" style="cursor:grab;touch-action:none"/>`;
+ $('#sv').innerHTML=s;applySel();
+ $('#msg').innerHTML=(pre?`<b>${pre}</b><br>`:'')+`<b style="color:${z[0]}">● ${z[1]}</b><br>V = ${nf(op.V,0)} kt · n = ${nf(op.n,2)} g`;$('#msg').style.borderLeftColor=z[0];
+ if(sel)panel();
+}
+
+/* ---------- Spiegazioni delle caselle ---------- */
+const INFO={
+ x:()=>['Asse delle velocità','Indica a che velocità vola l’aereo: ogni punto del grafico è una coppia velocità–carico.','Si usa la velocità equivalente EAS, quella che determina le forze aerodinamiche. In quota la velocità vera vale <code>TAS = EAS/√σ</code>, maggiore dell’EAS.'],
+ y:()=>['Asse del fattore di carico','Misura quante volte la struttura sente il peso dell’aereo: è il carico sulle ali.','<code>n = L/W</code>. In volo livellato n = 1; in virata coordinata <code>n = 1/cos φ</code> (a 60° n = 2). Un n negativo significa portanza verso il basso, come in volo rovescio.'],
+ n1:()=>['Linea n = 1','È il riferimento: il volo livellato, dove la portanza eguaglia il peso.','Sopra la linea la portanza supera il peso (richiamata, raffica verso l’alto); sotto, è inferiore (picchiata, raffica verso il basso).'],
+ stall:r=>['Curve di stallo (zona viola)','Sono il confine aerodinamico: sopra la curva l’ala non riesce a produrre quel carico, quindi la zona viola è irraggiungibile.',`<code>n = ρ₀·V²·S·CLmax/(2W) = (V/Vs1)²</code>, con CLmax = 1,6 (negativo ≈ −0,9). Il carico massimo cresce col quadrato della velocità.`],
+ vs1:r=>['Vs1 – velocità di stallo','È la velocità minima per volare livellato: sotto, l’ala non sostiene il peso.',`<code>Vs1 = √(2W/(ρ₀·S·CLmax))</code> = <b>${nf(r.Vs1,0)} kt</b> con ${W} kg. Aumentando il peso Vs1 sale e la curva si sposta a destra.`],
+ nlim:r=>['Fattore di carico limite','Fissa il massimo carico atteso in servizio. Dentro, la struttura resta intatta; oltre (fascia arancione) restano deformazioni permanenti.',`Per questa categoria <code>n+ = ${nf(r.c.n,1)}</code> e <code>n− = ${nf(r.c.m,2)}</code>. Normale 3,8; utility 4,4; acrobatica 6,0. Il limite negativo è 0,4·n+ (0,5·n+ per l’acrobatica).`],
+ nult:r=>['Fattore di carico ultimo','Aggiunge un margine di sicurezza: tra limite e ultimo la struttura si deforma ma non si rompe; oltre l’ultimo (zona rossa) cede.',`<code>n ultimo = 1,5 · n limite</code> = <b>${nf(r.nU,1)} g</b> / ${nf(r.nUn,2)} g. Il coefficiente 1,5 copre le incertezze su carichi e materiali.`],
+ va:r=>['VA – velocità di manovra','Dice fino a che velocità puoi muovere la barra a fondo senza rischiare di superare il limite strutturale.',`<code>VA = Vs1·√n+</code> = <b>${nf(r.VA,0)} kt</b>. È il punto A, dove la curva di stallo incontra n+. Sotto VA lo stallo arriva prima del danno; sopra no.`],
+ vc:r=>['VC – crociera di progetto','Velocità a cui la struttura è verificata per la raffica media (50 ft/s); serve anche a fissare VD.',`<code>VC ≥ ${nf(r.c.k,2)}·√(W/S)</code> km/h = <b>${nf(r.VC,0)} kt</b>. Il coefficiente è 27,67 (normale, semiacrobatica) o 30,19 (acrobatica).`],
+ vd:r=>['VD – velocità di picchiata','Chiude il diagramma a destra: è la massima velocità per cui la struttura è progettata.',`<code>VD = ${nf(r.c.d,2)}·VC</code> = <b>${nf(r.VD,0)} kt</b>. Oltre c’è rischio di flutter. Tra VC e VD il limite negativo sale fino a ${r.c.f?'−1,0':'0'}.`],
+ gust:r=>['Raffiche B, C, D','Mostrano il carico in più dovuto all’aria turbolenta: può superare il limite di manovra e comandare il progetto.',`<code>Δn = ρ₀·Kg·Ude·V·a/(2·W/S)</code>, con n = 1 ± Δn. Ude = 66 ft/s a VB, 50 a VC, 25 a VD. Ora a VC: Δn = <b>${nf(r.gC,2)}</b>, quindi n = ${nf(1+r.gC,2)} / ${nf(1-r.gC,2)}.`],
+ env:()=>['Inviluppo di volo (area verde)','È il campo di carichi che la struttura deve poter sostenere: tutte le condizioni di volo previste.','Per ogni velocità si prende il carico più gravoso tra manovra (stallo e n limite) e raffica. Dentro l’area l’aereo è nelle condizioni di progetto; fuori non è garantito.']
+};
+const CH=[['x','Asse X'],['y','Asse Y'],['n1','n = 1'],['stall','Stallo'],['vs1','Vs1'],['nlim','Limite'],['nult','Ultimo'],['va','VA'],['vc','VC'],['vd','VD'],['gust','Raffiche'],['env','Inviluppo']];
+$('#chips').innerHTML=CH.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('');
+function applySel(){$('#sv').classList.toggle('hs',!!sel);document.querySelectorAll('#sv [data-k]').forEach(e=>e.classList.toggle('sel',e.dataset.k===sel));
+ document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.c===sel))}
+function panel(){
+ if(!sel){$('#pn').innerHTML='<h2>Come si usa</h2><p>Clicca su un elemento del grafico o su una delle caselle sotto: lo evidenzio e ti spiego <b>a cosa serve</b> e <b>come si calcola</b>.</p><p>Poi cambia categoria e peso e guarda come si deforma l’inviluppo. Trascina il punto bianco per vedere in che zona ti trovi, oppure premi “Volo guidato”.</p>';return}
+ const i=INFO[sel](R);$('#pn').innerHTML=`<div class="fi"><div class="num">Casella selezionata</div><h2>${i[0]}</h2><div class="use"><b>A cosa serve.</b> ${i[1]}</div><p>${i[2]}</p></div>`;
+}
+function pick(k){sel=sel===k?null:k;applySel();panel()}
+$('#sv').addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t)pick(t.dataset.k)});
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.c)};
+
+/* ---------- Comandi, trascinamento, volo guidato ---------- */
+const ow=()=>$('#ow').textContent=W+' kg';
+$('#cat').onchange=e=>{cat=e.target.value;draw()};$('#sw').oninput=e=>{W=+e.target.value;ow();draw()};
+function toData(e){const sv=$('#sv'),q=sv.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const p=q.matrixTransform(sv.getScreenCTM().inverse());
+ return{V:Math.min(XM,Math.max(0,(p.x-ML)/PW*XM)),n:Math.min(Y1,Math.max(Y0,Y1-(p.y-MT)/PH*(Y1-Y0)))}}
+$('#sv').addEventListener('pointerdown',e=>{if(e.target.id==='op'){drag=1;sc=null;e.preventDefault()}});
+addEventListener('pointermove',e=>{if(drag){op=toData(e);draw()}});addEventListener('pointerup',()=>drag=0);
+$('#bs').onclick=()=>{const r=R,Lw=[['Crociera a VC',r.VC,1],['Rallentamento fino a VA',r.VA,1],['Richiamata al limite n+',r.VA,r.c.n],['Ritorno in crociera',r.VC,1],['Raffica ascendente a VC',r.VC,1+r.gC],['Raffica discendente a VC',r.VC,1-r.gC],['Picchiata fino a VD',r.VD,1],['Raffica ascendente a VD',r.VD,1+r.gD]];
+ op={V:Lw[0][1],n:Lw[0][2]};sc={Lw,t:performance.now()};requestAnimationFrame(stp)};
+function stp(t){if(!sc)return;const k=(t-sc.t)/1300,i=Math.floor(k);if(i>=sc.Lw.length-1){sc=null;return}
+ const u=k-i,e=u*u*(3-2*u),a=sc.Lw[i],b=sc.Lw[i+1];op={V:lerp(a[1],b[1],e),n:lerp(a[2],b[2],e)};draw(b[0]);requestAnimationFrame(stp)}
+
+/* ---------- Quiz ---------- */
+const Q=[
+{q:'In volo, un fattore di carico n = 2 significa che…',o:['la velocità è doppia','la portanza è il doppio del peso','il peso dell’aereo è dimezzato'],a:1,e:'n = L/W: con n = 2 la portanza vale 2W, quindi la struttura sopporta il doppio del peso.'},
+{q:'Un punto sopra la curva di stallo positiva rappresenta…',o:['una condizione di volo sicura','una condizione che l’ala non può raggiungere','una condizione oltre il carico ultimo'],a:1,e:'Sopra la curva l’ala dovrebbe produrre più portanza di quella consentita da CLmax: non è fisicamente raggiungibile.'},
+{q:'Come si calcola la velocità di manovra VA?',o:['Vs1 · √n+','Vs1 · n+','1,4 · VC'],a:0,e:'VA è dove la parabola di stallo n = (V/Vs1)² incontra n+: da cui VA = Vs1·√n+.'},
+{q:'Se aumenti il peso, la curva di stallo…',o:['si sposta a sinistra','si sposta a destra','non cambia'],a:1,e:'Vs1 = √(2W/(ρ₀·S·CLmax)) cresce con W: serve più velocità per generare lo stesso carico.'},
+{q:'Tra il fattore di carico limite e quello ultimo la struttura…',o:['si rompe subito','si deforma ma non si rompe','resta senza alcuna deformazione'],a:1,e:'Oltre il limite restano deformazioni permanenti; solo oltre l’ultimo (1,5 × limite) la struttura cede.'},
+{q:'Perché la raffica può “comandare” il progetto di una zona del diagramma?',o:['Perché può portare n oltre il limite di manovra','Perché è sempre più intensa a ogni velocità','Perché agisce solo oltre VD'],a:0,e:'A certe velocità n = 1 + Δn supera n+ (o scende sotto n−): lì il carico di raffica è il più gravoso.'}];
+function quiz(){
+ const q=Q[qi];
+ if(!q){$('#qz').innerHTML=`<div class="fi"><h2>Risultato: ${score} su ${Q.length}</h2><p>${score>=5?'Ottimo! Hai capito il diagramma.':score>=3?'Buono: rileggi le caselle su cui hai sbagliato.':'Rivedi le spiegazioni cliccando sugli elementi del grafico e riprova.'}</p><button class="pr" id="qr">Ricomincia</button></div>`;$('#qr').onclick=()=>{qi=0;score=0;quiz()};return}
+ $('#qz').innerHTML=`<div class="fi"><div class="num">Quiz · domanda ${qi+1} di ${Q.length}</div><h3>${q.q}</h3>`+q.o.map((o,i)=>`<button class="opz" data-i="${i}">${o}</button>`).join('')+'<div id="fb"></div></div>';
+ document.querySelectorAll('.opz').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.i,ok=i===q.a;if(ok)score++;
+  document.querySelectorAll('.opz').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('ok');else if(j===i)x.classList.add('no')});
+  $('#fb').innerHTML=`<p><b>${ok?'Esatto!':'Non proprio.'}</b> ${q.e}</p><button class="pr" id="qn">${qi<Q.length-1?'Avanti ▶':'Vedi il risultato'}</button>`;$('#qn').onclick=()=>{qi++;quiz()}});
+}
+ow();draw();panel();quiz();
+</script>
+</body>
+</html>
